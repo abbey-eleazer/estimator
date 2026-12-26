@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painter estimates and wages prototype</title>
+<meta name="claude:search" content="A clickable prototype of an app for painters. Make estimates, track sites and client payments, mark team attendance and record daily wages. Paint-swatch buttons on a simple phone layout.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0ed;--card:#fff;--ink:#17223b;--mute:#5b6478;--line:#ced3d0;--blue:#4f2ee8;--on:#fff;--sun:#ffc400;--navy:#3b1fc4;--red:#d0104c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121827;--card:#1c2437;--ink:#eef0f6;--mute:#a7b0c4;--line:#35405a;--blue:#91a8ff;--on:#101730;--red:#ff9b8f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121827;--card:#1c2437;--ink:#eef0f6;--mute:#a7b0c4;--line:#35405a;--blue:#91a8ff;--on:#101730;--red:#ff9b8f;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:460px;margin:auto;padding:0 16px 104px}
+h1{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;margin:8px 0 16px}h2{font-size:1rem;margin:24px 0 8px}.big{font-size:2rem;font-weight:800;letter-spacing:-.03em;margin:12px 0}
+button,input,select{font:inherit;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px}
+input,select{width:100%;margin-top:6px}label{display:block;margin:14px 0;color:var(--mute);font-weight:600;font-size:.85rem}
+button{cursor:pointer;font-weight:700}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.go{background:var(--blue);color:var(--on);border:0;width:100%;margin:8px 0}
+.bar{display:flex;align-items:center;gap:12px;padding:16px 0}.mark{width:44px;height:44px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;overflow:hidden}.mark img{width:100%;height:100%;object-fit:contain;background:#fff}
+.back{border:0;background:none;min-height:40px;padding:0;color:var(--blue)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px;margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;font-weight:600;flex-wrap:wrap}
+small{color:var(--mute);display:block;font-weight:500}.due{color:var(--red);font-weight:700}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:3px}.seg button{border:0;background:none;min-height:44px;padding:6px 10px}.seg button[aria-pressed=true]{background:var(--blue);color:var(--on)}
+.hero{background:linear-gradient(135deg,#4f2ee8,#b0148f 60%,#d6246e);color:#fff;border-radius:20px;padding:20px;border-bottom:6px solid var(--sun)}.hero b{display:block;font-size:2.1rem;letter-spacing:-.03em}.hero div{display:flex;gap:28px;margin-top:14px}.hero span{opacity:.78;font-size:.82rem}.hero strong{display:block;font-size:1.05rem}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acts button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px;text-align:left}.acts button{color:#fff;border:0;min-height:108px}.acts svg{color:#fff}.acts button:nth-child(1){background:#c64600}.acts button:nth-child(2){background:#1257e0}.acts button:nth-child(3){background:#007a5e}.acts button:nth-child(4){background:#c2185b}
+.doc{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--blue);border-radius:14px;padding:4px 16px}.doc .row{border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;padding:12px 0;background:none}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}nav button{flex:1;max-width:110px;border:0;background:none;color:var(--mute);font-size:.8rem}nav button[aria-current=page]{color:var(--blue);background:var(--bg)}
+#msg{position:fixed;left:16px;right:16px;bottom:84px;max-width:428px;margin:auto;background:var(--sun);color:#17223b;border-radius:12px;padding:12px;font-weight:700}#msg:empty{display:none}
+
+.co{display:flex;gap:12px;align-items:center}.co small{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:12px 0;box-shadow:0 1px 4px #0001;line-height:1.9}.tbl{padding:0;overflow:hidden;line-height:1.4}
+.tr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,2fr) minmax(0,2.3fr) minmax(0,2.7fr);gap:4px;padding:13px 14px;border-top:1px solid var(--line);overflow-wrap:anywhere}.tr>span:nth-child(2){text-align:center}.tr>span:nth-child(n+3){text-align:right}
+.th{background:var(--bg);border:0;font-size:.8rem;font-weight:800}.ed-row{padding:8px 14px;border-top:1px solid var(--line)}
+.tl{display:flex;justify-content:space-between}.gt{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;font-weight:800;font-size:1.1rem}.gt span:last-child{color:#e8500a}
+.solid{background:var(--blue);color:var(--on);border:0}.two{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:12px;margin-top:12px}.two button,.green{border-radius:99px}.green{background:#00853a;color:#fff;border:0}.wide{width:100%}.link{border:0;background:none;color:var(--blue);width:100%}
+</style></head><body><main><div id="app"></div><div id="msg" role="status"></div></main>
+<script>
+const KEY='painterProto';
+const seed={co:{name:'Kofi Paints (sample)',phone:'024 000 0000',logo:''},mats:[{n:'Emulsion paint 20 L',p:45000},{n:'Wall filler, bag',p:9000},{n:'Roller',p:3500}],
+team:[{n:'Yaw',r:12000},{n:'Ama',r:15000}],sites:[],ests:[],att:[],pays:[]};
+let S=seed;try{S=JSON.parse(localStorage.getItem(KEY))||seed}catch(e){}
+let edit=null,view='lock',cur=null,D=null,day=new Date().toISOString().slice(0,10);
+const $=id=>document.getElementById(id),esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=p=>'GH₵ '+(p/100).toLocaleString('en-GH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pes=v=>Math.max(0,Math.round((parseFloat(v)||0)*100));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){say('This browser could not save your changes.')}};
+const say=t=>{$('msg').textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>$('msg').textContent='',3500)};
+const total=e=>Math.max(0,e.lines.reduce((a,l)=>a+Math.round(l.q*l.p),0)+e.work+e.trans-e.disc);
+const owed=i=>S.att.filter(a=>a.w==i&&!a.paid&&a.v).reduce((s,a)=>s+Math.round(a.v*a.r),0);
+const btn=(t,a,x='',c='')=>`<button class="${c}" data-a="${a}" data-x="${x}">${t}</button>`;
+const field=(l,id,v='',t='text')=>`<label>${l}<input id="${id}" type="${t}" value="${esc(v)}" ${t=='number'?'min="0" step="any" inputmode="decimal"':''}></label>`;
+const head=t=>btn('‹ Home','nav','home','back')+`<h1>${t}</h1>`;
+const ico=d=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const mark=()=>`<span class="mark">${S.co.logo?`<img src="${esc(S.co.logo)}" alt="Logo">`:esc(S.co.name.slice(0,1).toUpperCase())}</span>`;
+const logo=()=>S.co.logo?`<img id="lg" src="${esc(S.co.logo)}" alt="Logo" style="max-height:${S.co.size||56}px;max-width:100%">`:'';
+const num=p=>(p/100).toLocaleString('en-GH');
+const fix=p=>(p/100).toFixed(2);
+const sum=e=>e.lines.reduce((a,l)=>a+Math.round(l.q*l.p),0);
+const info=e=>[["Client's Name",e.client],['Contact',e.phone],['Site Location',e.loc],['Job',e.job]].filter(x=>x[0]!='Job'||x[1]);
+const charges=e=>[['Sub-Total',sum(e)],['Transportation',e.trans],['Workmanship',e.work]].concat(e.disc?[['Discount',e.disc]]:[]);
+const doc=(e,can)=>`<div class="co">${logo()}<div><b>${esc(S.co.name)}</b><small>${esc(S.co.phone)}, ${esc(e.date||today())}</small></div></div><div class="box">${info(e).map(([k,v])=>`<div><b>${k}:</b> ${esc(v)||'N/A'}</div>`).join('')}</div><div class="box tbl"><div class="tr th"><span>ITEM</span><span>QTY</span><span>PRICE</span><span>AMOUNT</span></div>${e.lines.map((l,i)=>can&&edit===i?`<div class="ed-row">${inp('Item',l.n,'n',i,'text')}${inp('Quantity',l.q,'q',i)}${inp('Price (GH₵)',l.p/100,'p',i)}${btn('Done','done','','go')}${btn('Remove','del',i)}</div>`:`<div class="tr" ${can?`data-a="row" data-x="${i}" role="button" tabindex="0"`:''}><span>${esc(l.n)}</span><span>${l.q}</span><span>${num(l.p)}</span><span><b>${num(Math.round(l.q*l.p))}</b></span></div>`).join('')}</div><div class="box">${can&&edit=='c'?inp('Transportation (GH₵)',e.trans/100,'trans')+inp('Workmanship (GH₵)',e.work/100,'work')+inp('Discount (GH₵)',e.disc/100,'disc')+btn('Done','done','','go'):charges(e).map(([k,v])=>`<div class="tl"><span>${k} Ghc:</span><span>${fix(v)}</span></div>`).join('')+`<div class="tl gt"><span>Grand Total Ghc:</span><span>${fix(total(e))}</span></div>`+(can?btn('Edit charges','row','c','link'):'')}</div>`;
+function shareImage(e,lg){const c=document.createElement('canvas'),x=c.getContext('2d'),W=720,rows=info(e),ch=charges(e);c.width=W;c.height=330+rows.length*36+e.lines.length*52+ch.length*40;
+x.fillStyle='#fff';x.fillRect(0,0,W,c.height);let y=60;const t=(v,px,py=y,al='left',col='#17223b',f='24px')=>{x.font=f+' sans-serif';x.fillStyle=col;x.textAlign=al;x.fillText(v,px,py,al=='left'?340:200)};
+const rule=()=>{x.fillStyle='#e3e6ea';x.fillRect(24,y+18,W-48,1)};
+let left=24;if(lg&&lg.width){const h=64,w=Math.min(140,lg.naturalWidth*h/lg.naturalHeight);x.drawImage(lg,24,24,w,h);left=40+w}
+t(S.co.name,left,52,'left','#17223b','bold 28px');t(S.co.phone,left,84);y=140;
+for(const[k,v]of rows){t(k+': '+(v||'N/A'),24);y+=36}
+y+=30;['ITEM','QTY','PRICE','AMOUNT'].forEach((h,i)=>t(h,[24,430,550,696][i],y,i?'right':'left','#4a5266','bold 20px'));rule();y+=52;
+for(const l of e.lines){t(l.n,24);t(l.q,430,y,'right');t(num(l.p),550,y,'right');t(num(Math.round(l.q*l.p)),696,y,'right');rule();y+=52}
+for(const[k,v]of ch){t(k+' Ghc:',24);t(fix(v),696,y,'right');y+=40}
+y+=14;t('Grand Total Ghc:',24,y,'left','#17223b','bold 30px');t(fix(total(e)),696,y,'right','#e8500a','bold 30px');
+c.toBlob(async b=>{const file=new File([b],'estimate.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(err){if(err.name=='AbortError')return}
+const im=new Image();im.src=c.toDataURL();im.alt='Estimate image';im.style.cssText='max-width:100%;max-height:none';$('app').append(im);say('Press and hold the image below to save or share it.');im.scrollIntoView()})}
+const inp=(label,v,k,i='',t='number')=>`<label>${label}<input class="ed" data-k="${k}" data-i="${i}" type="${t}" ${t=='number'?'min="0" step="any" inputmode="decimal"':''} value="${esc(v)}"></label>`;
+const V={
+prev:()=>`${doc(D,true)}<small>Tap an item to edit it.</small><div class="two">${btn('Back','resume','')}${btn('Save','saveit','','solid')}${btn('Share Image','img','d','green')}</div>`,
+lock:()=>`<div class="bar"></div>${mark()}<h1 class="big">Welcome back</h1><small>${esc(S.co.name)}</small>${field('PIN or password','pin','','password')}${btn('Unlock','unlock','','go')}<small>Prototype: type anything.</small>`,
+home:()=>{const due=S.sites.reduce((t,x)=>t+x.price-x.got.reduce((a,g)=>a+g.a,0),0),wages=S.team.reduce((t,w,i)=>t+owed(i),0),open=S.ests.filter(e=>e.status!='Accepted').length;return`<div class="bar">${mark()}<div><strong>${esc(S.co.name)}</strong><small>${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</small></div></div><div class="hero"><span>Clients still to pay you</span><b>${money(due)}</b><div><span>Wages unpaid<strong>${money(wages)}</strong></span><span>Open estimates<strong>${open}</strong></span></div></div><h2>Quick actions</h2><div class="acts">${[['New estimate','new','new','M12 5v14M5 12h14'],['Mark attendance','nav','att','M9 11l3 3 8-8M20 12v7H4V5h11'],['Pay wages','nav','pay','M3 6h18v12H3zM12 9a3 3 0 100 6 3 3 0 000-6'],['Company details','nav','co','M4 21V4h10v17M14 9h6v12M2 21h20M8 8h2M8 12h2']].map(([t,a,x,d])=>`<button data-a="${a}" data-x="${x}">${ico(d)}${t}</button>`).join('')}</div>`},
+co:()=>head('Company details')+field('Company or painter name','cn',S.co.name)+field('Phone','cp',S.co.phone,'tel')+`<label>Logo<input type="file" accept="image/*" id="logo"></label>${logo()}<label>Logo size on estimates<input type="range" id="size" min="32" max="120" value="${S.co.size||56}"></label>`+btn('Save details','co','','go'),
+new:()=>head('New estimate')+field('Client name','client',D.client)+field('Client phone','phone',D.phone||'','tel')+field('Job location','loc',D.loc)+field('Job description','job',D.job||'')+`<h2>Add materials</h2><small>${D.lines.length} added. Preview to see and edit them.</small>${field('Material name','mn')}${field('Unit price (GH₵)','mp','','number')}${field('Quantity','mq',1,'number')}${btn('Add material','add','','go')}`+field('Workmanship (GH₵)','work',D.work/100||'','number')+field('Transportation (GH₵)','trans',D.trans/100||'','number')+field('Discount (GH₵)','disc',D.disc/100||'','number')+btn('Preview estimate','preview','','go'),
+ests:()=>head('Saved estimates')+(S.ests.map((e,i)=>`<div class="row"><span>${esc(e.client)}<small>${e.status}, ${money(total(e))}</small></span>${btn('Open','est',i)}</div>`).join('')||'<p>No estimates yet. Start one from Home.</p>'),
+est:()=>{const e=S.ests[cur];return head(esc(e.client))+doc(e)+btn('Share Image','img','s','green wide')+(e.status=='Accepted'?'':btn('Edit estimate','edit',cur,'go'))+(e.status=='Accepted'?'':btn('Client accepted: create site','accept','','go'))},
+sites:()=>head('Sites')+(S.sites.map((s,i)=>`<div class="row"><span>${esc(s.n)}<small>Balance ${money(s.price-s.got.reduce((a,g)=>a+g.a,0))}</small></span>${btn('Open','site',i)}</div>`).join('')||'<p>Accept an estimate to create your first site.</p>'),
+site:()=>{const s=S.sites[cur],g=s.got.reduce((a,x)=>a+x.a,0);return head(esc(s.n))+`<p>Agreed ${money(s.price)}<br>Received ${money(g)}</p><p class="big">${money(s.price-g)} left</p>${s.got.map(x=>`<div class="row"><span>${x.d}, ${x.m}</span>${money(x.a)}</div>`).join('')}`+field('Client payment or deposit (GH₵)','amt','','number')+`<label>Method<select id="how"><option>MoMo</option><option>Cash</option><option>Other</option></select></label>`+btn('Record client payment','got','','go')},
+att:()=>head('Attendance')+(S.sites.length?`<label>Site<select id="site">${S.sites.map((s,i)=>`<option value="${i}" ${i==cur?'selected':''}>${esc(s.n)}</option>`).join('')}</select></label>${field('Date','day',day,'date')}${S.team.map((w,i)=>{const a=S.att.find(a=>a.w==i&&a.d==day&&a.s==(cur||0));return`<div class="row"><span>${esc(w.n)}</span><span class="seg">${[['Full',1],['Half',.5],['Absent',0]].map(([t,v])=>`<button aria-pressed="${a?.v===v}" data-a="mark" data-x="${i}:${v}">${t}</button>`).join('')}</span></div>`}).join('')}`:'<p>Create a site first by accepting an estimate.</p>'),
+team:()=>head('Team')+S.team.map((w,i)=>`<div class="row"><span>${esc(w.n)}<small>${money(w.r)} a day</small><small class="${owed(i)?'due':''}">${owed(i)?'Not paid '+money(owed(i)):S.att.some(a=>a.w==i)?'Paid up':'No attendance yet'}</small></span>${btn('History','nav','pay')}</div>`).join('')+'<h2>Add a worker</h2>'+field('Name','wn')+field('Daily rate (GH₵)','wr','','number')+btn('Add worker','worker','','go'),
+pay:()=>head('Pay wages')+S.team.map((w,i)=>`<div class="row"><span>${esc(w.n)}<small>Owed ${money(owed(i))}</small>${S.pays.filter(p=>p.w==i).map(p=>`<small>Paid ${money(p.a)} on ${p.d}, ${p.days} day(s)</small>`).join('')}</span>${owed(i)?btn('Record paid','paid',i):''}</div>`).join('')
+};
+const draw=()=>{$('app').innerHTML=V[view]()+(view=='lock'?'':`<nav>${[['home','Home','M3 11l9-8 9 8v10H3z'],['ests','Estimates','M6 3h9l4 4v14H6zM9 12h7M9 16h7'],['sites','Sites','M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12zM12 7v4'],['team','Team','M9 11a4 4 0 100-8 4 4 0 000 8M2 21c0-8 14-8 14 0M17 4a4 4 0 010 7M18 15c3 1 4 3 4 6']].map(([v,t,d])=>`<button data-a="nav" data-x="${v}" ${view==v?'aria-current="page"':''}>${ico(d)}<br>${t}</button>`).join('')}</nav>`)};
+const keepDraft=()=>{D.client=$('client').value;D.phone=$('phone').value;D.job=$('job').value;D.date=D.date||today();D.loc=$('loc').value;for(const k of['work','trans','disc'])D[k]=pes($(k).value)};
+const today=()=>new Date().toISOString().slice(0,10);
+const A={
+unlock(){if($('pin').value)view='home';else say('Type a PIN or password.')},
+nav(x){view=x;cur=null},
+new(){D={client:'',loc:'',lines:[],work:0,trans:0,disc:0,status:'Draft'};view='new'},
+co(){S.co.name=$('cn').value.trim()||S.co.name;S.co.phone=$('cp').value;say('Details saved')},
+add(){keepDraft();const n=$('mn').value.trim(),p=pes($('mp').value),q=parseFloat($('mq').value);if(!n||!p||!(q>0))return say('Enter a material, price and quantity.'),false;D.lines.push({n,p,q});say(n+' added')},
+del(i){edit=null;D.lines.splice(+i,1)},
+preview(){edit=null;keepDraft();view='prev';scrollTo(0,0)},
+resume(){view='new'},
+edit(i){D=JSON.parse(JSON.stringify(S.ests[+i]));D.idx=+i;view='prev'},
+keep(){if(D.lines.some(l=>!l.n.trim()||!(l.q>0)))return say('Each material needs a name and quantity.'),false;if(!D.client.trim()||!total(D))return say('Add a client name and an amount.'),false;if(D.idx==null){D.idx=S.ests.length;S.ests.push(D)}else S.ests[D.idx]=D;cur=D.idx;view='est';say('Estimate saved')},
+est(i){cur=+i;view='est'},
+share(){const e=S.ests[cur],text=`Hello ${e.client}, your painting estimate from ${S.co.name} is ${money(total(e))}.`;open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');say('Opening WhatsApp with a text message.')},
+row(x){edit=x=='c'?'c':+x},
+done(){edit=null},
+img(x){const lg=$('lg');if(x=='d'&&A.keep()===false)return false;shareImage(S.ests[cur],lg)},
+saveit(){if(A.keep()===false)return false;view='ests';scrollTo(0,0);say('Estimate for '+D.client+' saved')},
+accept(){const e=S.ests[cur];e.status='Accepted';S.sites.push({n:e.client+', '+(e.loc||'site'),price:total(e),got:[]});cur=S.sites.length-1;view='site'},
+site(i){cur=+i;view='site'},
+got(){const a=pes($('amt').value);if(!a)return say('Enter an amount.'),false;S.sites[cur].got.push({a,m:$('how').value,d:today()});say('Payment recorded')},
+mark(x){const[w,v]=x.split(':').map(Number),s=cur||0;let a=S.att.find(a=>a.w==w&&a.d==day&&a.s==s);if(a?.paid)return say('That day is already paid.'),false;if(S.att.filter(o=>o.w==w&&o.d==day&&o!==a).reduce((t,o)=>t+o.v,0)+v>1)return say('That is more than one day for this worker.'),false;if(a)a.v=v;else S.att.push({w,d:day,s,v,r:S.team[w].r})},
+worker(){const n=$('wn').value.trim(),r=pes($('wr').value);if(!n||!r)return say('Enter a name and daily rate.'),false;S.team.push({n,r})},
+paid(i){const list=S.att.filter(a=>a.w==i&&!a.paid&&a.v);S.pays.push({w:+i,a:owed(i),d:today(),days:list.reduce((t,a)=>t+a.v,0)});list.forEach(a=>a.paid=true);say('Recorded as paid')}
+};
+addEventListener('input',e=>{const t=e.target;if(t.id=='size'){S.co.size=+t.value;const g=$('lg');if(g)g.style.maxHeight=t.value+'px';save()}
+const k=t.dataset&&t.dataset.k;if(!k)return;const i=t.dataset.i;if(k=='n')D.lines[i].n=t.value;else if(k=='q')D.lines[i].q=Math.max(0,parseFloat(t.value)||0);else if(k=='p')D.lines[i].p=pes(t.value);else D[k]=pes(t.value)});
+addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a](b.dataset.x)!==false){save();draw()}});
+addEventListener('change',e=>{const t=e.target;if(t.id=='site'){cur=+t.value;draw()}if(t.id=='day'&&t.value){day=t.value;draw()}
+if(t.id=='logo'&&t.files[0]){const img=new Image();img.onload=()=>{const k=Math.min(1,256/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);S.co.logo=c.toDataURL();save();say('Logo added')};img.onerror=()=>say('That file is not an image.');img.src=URL.createObjectURL(t.files[0])}});
+draw();
+</script></body></html>
