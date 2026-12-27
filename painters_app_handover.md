@@ -82,8 +82,9 @@ These were suggested during planning and never explicitly approved. Present each
 ### Phase 1A: App shell, routing and Home
 
 - Tailwind CSS and shadcn/ui set up; Manrope font and the prototype's colour tokens.
-- Routing with a Home route.
-- Home page in the prototype's layout, showing only the actions that exist in this phase: New estimate and Company details.
+- Routing: Home, Estimate, Sites, Team, Company details.
+- Bottom tab bar in the thumb zone: Home, Estimate, Sites, Team. Estimate, Sites and Team open a "coming soon" page until their phases.
+- Home page in the prototype's layout, showing only the actions that exist so far.
 - **Done when:** the app runs with no console errors, Home renders at phone and desktop widths, and routes work.
 
 ### Phase 1B: Company details

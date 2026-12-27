@@ -1,6 +1,4 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
-import { Link } from "react-router-dom";
-import { ChevronLeft } from "lucide-react";
 
 import { FormField } from "@/components/FormField";
 import { Button } from "@/components/ui/button";
@@ -97,14 +95,7 @@ export default function CompanyDetailsPage() {
   }
 
   return (
-    <div>
-      <Link
-        to="/"
-        className="inline-flex min-h-10 items-center py-4 text-[15px] font-bold text-primary"
-      >
-        <ChevronLeft size={20} aria-hidden="true" />
-        Home
-      </Link>
+    <div className="pt-4">
       <h1>Company details</h1>
 
       {isLoading ? (
