@@ -20,10 +20,10 @@ export default function HomePage() {
 
   return (
     <div>
-      <header className="flex items-center gap-3 py-4">
+      <header className="flex items-center justify-center gap-3 py-4 bg-gray-50">
         <CompanyMark profile={profile} />
         <div className="min-w-0">
-          <h1 className="m-0 text-[15px] leading-tight font-extrabold tracking-normal break-words">
+          <h1 className="m-0 text-[15px] leading-tight font-extrabold tracking-normal wrap-break-word">
             {companyName}
           </h1>
           <p className="text-[0.85rem] text-mute">{TODAY_LABEL}</p>

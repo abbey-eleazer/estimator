@@ -50,11 +50,11 @@ export function FormField({
         className={cn("mt-1.5", error && "border-red")}
       />
       {error ? (
-        <p id={`${id}-error`} className="mt-1 text-[0.8rem] font-semibold text-red">
+        <p id={`${id}-error`} className="mt-1 text-xs font-semibold text-red">
           {error}
         </p>
       ) : hint ? (
-        <p id={`${id}-hint`} className="mt-1 text-[0.8rem] text-mute">
+        <p id={`${id}-hint`} className="mt-1 text-xs text-mute">
           {hint}
         </p>
       ) : null}

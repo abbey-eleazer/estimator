@@ -112,15 +112,11 @@ export default function CompanyDetailsPage() {
             required
           />
           <FormField
-            id="company-phone"
-            label="Phone"
-            type="tel"
-            inputMode="tel"
-            value={form.phone}
-            onChange={(value) => updateField("phone", value)}
-            error={errors.phone}
-            autoComplete="tel"
-            required
+            id="company-contact"
+            label="Contact"
+            value={form.contact}
+            onChange={(value) => updateField("contact", value)}
+            hint="Contact person, WhatsApp or a second number."
           />
           <FormField
             id="company-address"
@@ -128,13 +124,6 @@ export default function CompanyDetailsPage() {
             value={form.address}
             onChange={(value) => updateField("address", value)}
             autoComplete="street-address"
-          />
-          <FormField
-            id="company-contact"
-            label="Contact"
-            value={form.contact}
-            onChange={(value) => updateField("contact", value)}
-            hint="Contact person, WhatsApp or a second number."
           />
 
           <h2>Payment details</h2>
@@ -161,7 +150,7 @@ export default function CompanyDetailsPage() {
               type="file"
               accept="image/*"
               onChange={handleLogoPicked}
-              className="mt-1.5 py-2 file:mr-3 file:rounded-[10px] file:border-0 file:bg-muted file:px-3 file:py-1.5 file:text-[0.85rem] file:font-bold"
+              className="mt-1.5 py-2 file:mr-3 file:rounded-[10px] file:border-0 file:bg-muted file:px-3 file:py-1.5 file:text-xs file:font-bold"
             />
             <p className="mt-1 text-[0.8rem] text-mute">
               Optional. The image is shrunk to fit 512 px.
@@ -177,7 +166,7 @@ export default function CompanyDetailsPage() {
           </div>
 
           {form.logo ? (
-            <div className="my-3.5 rounded-[14px] border border-line bg-card p-4">
+            <div className="my-3.5 rounded-card border border-line bg-card p-4">
               <img
                 src={form.logo}
                 alt="Company logo preview"
@@ -231,11 +220,11 @@ export default function CompanyDetailsPage() {
             {saveState.kind === "saved"
               ? "Details saved."
               : saveState.kind === "error"
-                ? saveState.message
-                : ""}
+              ? saveState.message
+              : ""}
           </p>
         </form>
       )}
     </div>
-);
+  );
 }
