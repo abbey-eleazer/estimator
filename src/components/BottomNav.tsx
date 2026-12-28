@@ -1,4 +1,4 @@
-import { FileText, Home, MapPin, Users } from "lucide-react";
+ import { FileText, Home, MapPin, Users } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
 import { cn } from "@/lib/utils";
@@ -24,7 +24,7 @@ export function BottomNav() {
           end={end}
           className={({ isActive }) =>
             cn(
-              "flex min-h-12 max-w-[110px] flex-1 flex-col items-center justify-center gap-0.5 rounded-[12px] text-[0.8rem] font-bold",
+              "flex min-h-12 max-w-[110px] flex-1 flex-col items-center justify-center gap-0.5 rounded-[12px] text-xs font-bold",
               isActive ? "bg-background text-primary" : "text-mute",
             )
           }

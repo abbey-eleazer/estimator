@@ -12,7 +12,7 @@ export function CompanyMark({ profile, className }: CompanyMarkProps) {
   return (
     <span
       className={cn(
-        "grid size-12 shrink-0 place-items-center overflow-hidden rounded-[12px] bg-navy font-extrabold text-white",
+        "grid size-14 shrink-0 place-items-center overflow-hidden rounded-[12px] bg-navy font-extrabold text-white",
         className
       )}
     >
